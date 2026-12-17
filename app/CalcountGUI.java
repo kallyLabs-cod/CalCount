@@ -12,9 +12,31 @@ public class CalcountGUI extends JFrame {
         JLabel nameLabel = new JLabel("Name:");
         JTextField nameField = new JTextField(20);
 
+        JLabel ageLabel = new JLabel("Age:");
+        Integer[] ages = new Integer[120];
+        for (int i = 0; i < ages.length; i++) {
+            ages[i] = i + 1;
+        }
+        JComboBox<Integer> ageDropdown = new JComboBox<>(ages);
+
         JPanel form = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+
+        JButton enter = new JButton("Enter");
+        enter.addActionListener(event -> {
+            String name = nameField.getText().trim();
+            if (name.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please enter your name.");
+                nameField.requestFocusInWindow();
+            } else {
+                JOptionPane.showMessageDialog(this, "Welcome, " + name + "!");
+            }
+        });
         form.add(nameLabel);
         form.add(nameField);
+        form.add(ageLabel);
+        form.add(ageDropdown);
+        form.add(enter);
+        
 
         JPanel content = new JPanel(new BorderLayout(10, 20));
         content.setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24));
